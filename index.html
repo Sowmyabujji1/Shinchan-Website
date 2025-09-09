@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shinchan Fun World</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Comic Sans MS, cursive, sans-serif;
+    }
+
+    body {
+      background: #fef3c7;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #f87171;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header img {
+      width: 120px;
+      border-radius: 50%;
+      margin-top: 10px;
+      border: 3px solid white;
+    }
+
+    nav {
+      background: #333;
+      text-align: center;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #f87171;
+    }
+
+    .container {
+      width: 85%;
+      margin: 20px auto;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #f87171;
+      margin-bottom: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    button {
+      background: #f87171;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    footer {
+      text-align: center;
+      background: #333;
+      color: white;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to Shinchan’s World 🎉</h1>
+    <p id="greeting">Fun and Mischief Every Day!</p>
+    <img src="images (2).webp" alt="Shinchan">
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#fun">Fun</a>
+  </nav>
+
+  <div class="container">
+    <section id="about">
+      <h2>About Shinchan</h2>
+      <p>Shinchan (Crayon Shin-chan) is a funny 5-year-old boy who loves chocolates, making jokes, and creating mischief with his family and friends. He is from Kasukabe, Japan.</p>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery">
+         <img src="images (1).webp" alt="Shinchan4">
+          <img src="images (3).webp" alt="Shinchan4">
+        <img src="images.webp" alt="Shinchan4">
+      </div>
+    </section>
+
+    <section id="fun">
+      <h2>Click for Fun!</h2>
+      <p>Shinchan always has something funny to say 🤭</p>
+      <button id="funBtn">Make Shinchan Talk</button>
+      <p id="shinchanMsg" style="margin-top:10px; font-weight:bold;"></p>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Shinchan Fan Project | Made with ❤ using HTML, CSS, and JS</p>
+  </footer>
+
+  <script>
+    // Greeting based on time
+    const greeting = document.getElementById("greeting");
+    const hour = new Date().getHours();
+    if (hour < 12) greeting.innerText = "Good Morning 🌞 from Shinchan!";
+    else if (hour < 18) greeting.innerText = "Good Afternoon ☀ from Shinchan!";
+    else greeting.innerText = "Good Evening 🌙 from Shinchan!";
+
+    // Fun button
+    const funBtn = document.getElementById("funBtn");
+    const shinchanMsg = document.getElementById("shinchanMsg");
+    const quotes = [
+      "Bo-chan, let’s go play! 😁",
+      "Mummy, I want chocolate 🍫",
+      "Heehee, I made a funny joke 🤪",
+      "Let’s dance! 🕺",
+      "Oops! Mischief time again 😆"
+    ];
+
+    funBtn.addEventListener("click", () => {
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      shinchanMsg.innerText = randomQuote;
+    });
+  </script>
+</body>
+</html>
